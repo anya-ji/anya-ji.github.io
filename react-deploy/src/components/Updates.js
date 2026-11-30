@@ -6,6 +6,16 @@ import Link from "./Link";
 // the expander.
 const UPDATES = [
   {
+    date: "Dec 2026",
+    body: (
+      <>
+        Presenting{" "}
+        <Link url="https://arxiv.org/abs/2606.28593" text="Animation2Code" />{" "}
+        @ NeurIPS '26 in Sydney! Happy to chat!
+      </>
+    ),
+  },
+  {
     date: "Oct 2026",
     body: (
       <>
@@ -41,7 +51,12 @@ const UPDATES = [
   },
   {
     date: "May 2026",
-    body: <>Starting reseach internship @ Adobe</>,
+    body: (
+      <>
+        Research internship @ Adobe, training clarification agent for
+        intent-aligned image editing
+      </>
+    ),
   },
   {
     date: "Oct 2025",
@@ -86,15 +101,28 @@ const Updates = () => {
     setAtEnd(false);
   }, [scrolls]);
 
+  // Remember the collapsed card's height, and once expanded publish how much
+  // taller it got so CSS can let that extra hang below the centered group.
+  const cardRef = useRef(null);
+  const collapsedHeight = useRef(0);
+  useLayoutEffect(() => {
+    const card = cardRef.current;
+    if (!expanded) {
+      card.style.setProperty("--expand-extra", "0px");
+      collapsedHeight.current = card.offsetHeight;
+      return;
+    }
+    const extra = Math.max(0, card.offsetHeight - collapsedHeight.current);
+    card.style.setProperty("--expand-extra", `${extra}px`);
+  }, [expanded]);
+
   const onScroll = (e) => {
     const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
     setAtEnd(scrollTop + clientHeight >= scrollHeight - 2);
   };
 
-  // Positioned below the about card by CSS, outside the layout that centers
-  // it, so expanding only ever grows downward.
   return (
-    <div className="updates-card">
+    <div className="updates-card" ref={cardRef}>
       <div className="letter">
         <ul
           className={`update-list${scrolls && !atEnd ? " fade-end" : ""}`}

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React from "react";
 import { Col, Image, Row } from "react-bootstrap";
 import tangram from "../assets/tangram.png";
 import refgame from "../assets/refgame.png";
@@ -41,7 +41,7 @@ const PAPERS = [
         Alane Suhr, Amy Pavel
       </>
     ),
-    tags: [{ text: "EMNLP 2026" }, { text: "Oral (Top 3%)", award: true }],
+    tags: [{ text: "EMNLP 2026" }, { text: "⭐ Oral (Top 3%)", award: true }],
     links: [
       { url: "https://project-digital-coach.vercel.app/", text: "Website" },
       {
@@ -116,7 +116,9 @@ const PAPERS = [
   },
 ];
 
-const FILTERS = ["selected", "all"];
+// Hidden for now: the "selected / all" filter. To bring it back, restore
+// this, the block in Research below, and `useState`.
+// const FILTERS = ["selected", "all"];
 
 const Paper = ({ image, url, title, authors, tags, links }) => (
   <Row className="mb-4">
@@ -146,23 +148,12 @@ const Paper = ({ image, url, title, authors, tags, links }) => (
 );
 
 const Research = () => {
+  /* Hidden "selected / all" filter.
   const [filter, setFilter] = useState("selected");
-  const rootRef = useRef(null);
   const papers =
     filter === "all" ? PAPERS : PAPERS.filter(({ selected }) => selected);
 
-  // The card starts vertically centred via auto margins, which would re-centre
-  // it (moving its top up) as the list grows. Pin the top margin at its current
-  // size before switching so the card only extends or shrinks at the bottom.
-  // The anchor remounts on every tab switch, which clears the pin.
-  const selectFilter = (name) => {
-    const anchor = rootRef.current?.closest(".content-anchor");
-    if (anchor) anchor.style.marginTop = getComputedStyle(anchor).marginTop;
-    setFilter(name);
-  };
-
-  return (
-    <div ref={rootRef}>
+  Selector, rendered above the papers:
       <div className="section-label">
         {FILTERS.map((name, i) => (
           <React.Fragment key={name}>
@@ -170,15 +161,18 @@ const Research = () => {
             <button
               type="button"
               className={`filter-toggle${filter === name ? " active" : ""}`}
-              onClick={() => selectFilter(name)}
+              onClick={() => setFilter(name)}
             >
               {name}
             </button>
           </React.Fragment>
         ))}
       </div>
+  */
 
-      {papers.map((paper) => (
+  return (
+    <div>
+      {PAPERS.map((paper) => (
         <Paper key={paper.url} {...paper} />
       ))}
     </div>

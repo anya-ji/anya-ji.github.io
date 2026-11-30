@@ -1,5 +1,5 @@
 import "bootstrap/dist/css/bootstrap.min.css";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Image, Row } from "react-bootstrap";
 import "./App.css";
 import github from "./assets/github.png";
@@ -10,6 +10,7 @@ import scholar from "./assets/scholar.png";
 import Content from "./components/Content.js";
 import Link from "./components/Link.js";
 import MenuButton from "./components/MenuButton.js";
+import Callout from "./components/Callout.js";
 import Updates from "./components/Updates.js";
 import SparkleBurst, {
   SparkleOverlay,
@@ -66,6 +67,18 @@ const App = () => {
     setWand(pickWand);
   };
 
+  // The research tab starts its card level with the top of the left column,
+  // which CSS works out from this height.
+  const leftRef = useRef(null);
+  useEffect(() => {
+    const left = leftRef.current;
+    const observer = new ResizeObserver(() =>
+      left.parentElement.style.setProperty("--left-h", `${left.offsetHeight}px`)
+    );
+    observer.observe(left);
+    return () => observer.disconnect();
+  }, []);
+
   // Clicking the empty space around the layout — anything that is not the white
   // content card or the left column — sparkles at the pointer and rerolls the
   // wand. Bound to the document so the margins outside .App count too.
@@ -73,7 +86,7 @@ const App = () => {
 
   useEffect(() => {
     const onDocumentClick = (e) => {
-      if (e.target.closest?.(".content-area, .updates-card, .left")) return;
+      if (e.target.closest?.(".content-area, .callout-card, .updates-card, .left")) return;
       addBgBurst({ x: e.clientX, y: e.clientY });
       setWand(pickWand);
     };
@@ -83,11 +96,13 @@ const App = () => {
 
   // The research list and the "*" tab (once projects are expanded) can grow
   // taller than the viewport, so the right side scrolls while the left stays put.
-  const appClass = `App${content === 1 || content === 3 ? " scroll-page" : ""}`;
+  const appClass = `App${content === 1 || content === 3 ? " scroll-page" : ""}${
+    content === 1 ? " research-page" : ""
+  }`;
 
   return (
     <div className={appClass}>
-      <div className="left">
+      <div className="left" ref={leftRef}>
         <Row className="centered-col">
           <SparkleBurst onClick={onProfileClick}>
             <Image
@@ -142,9 +157,11 @@ const App = () => {
       </div>
 
       <div className="right">
-        {/* Only the white card takes part in centering; the updates card
-            hangs below it. The key remounts both on every tab switch. */}
+        {/* The white card and, on the about tab, the callout above it and
+            the updates below it are centered as one group. The key remounts them on every
+            tab switch. */}
         <div key={content} className="content-anchor">
+          {content === 0 && <Callout />}
           <div className="content-area">
             <Content content={content} />
           </div>

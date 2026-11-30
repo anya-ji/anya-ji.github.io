@@ -9,7 +9,7 @@
   padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
   line-height: 1.6;
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 0 auto;
   box-sizing: border-box;
 }
@@ -36,7 +36,7 @@
 }
 
 .right {
-  width: 720px;
+  width: 800px;
   min-width: 350px;
   min-height: 100vh;
   display: flex;
@@ -68,6 +68,16 @@
   margin-bottom: auto;
 }
 
+/* The research card instead starts level with the top of the vertically
+   centred left column (--left-h comes from App.js) and grows downward. */
+.research-page .right {
+  padding-top: max(1.5rem, calc((100vh - var(--left-h, 0px)) / 2));
+}
+
+.research-page .content-anchor {
+  margin-top: 0;
+}
+
 .scroll-page .content-area {
   margin-top: 0;
   margin-bottom: 0;
@@ -75,8 +85,7 @@
 
 @media only screen and (max-width: 900px) {
   /* Stacked layout: the page scrolls as a whole, so drop the viewport clamp
-     and the auto margins that centre the card in it on wide screens —
-     otherwise they resolve to a huge gap under the menu. */
+     and the centring above — otherwise it leaves a gap under the menu. */
   .scroll-page .right {
     overflow-y: visible;
     max-height: none;
@@ -467,18 +476,26 @@ body.wand-cursor * {
   position: relative;
 }
 
-/* A second, tinted card hanging 1rem below the about card (whose own 1.5rem
-   bottom margin sits inside the anchor). Being out of flow, it neither shifts
-   the centered about card nor pushes anything when it expands. */
+/* Tinted cards 1rem above and below the about card (the -0.5rem eats into
+   its 1.5rem margins). They sit in flow, so all three cards are centered as
+   one group. Updates.js sets --expand-extra to the height "see more" adds and
+   the bottom margin gives it back, so expanding only ever grows downward
+   instead of nudging the whole group up. */
+.callout-card,
 .updates-card {
-  position: absolute;
-  top: calc(100% - 0.5rem);
-  left: 0;
-  right: 0;
   padding: 1rem 1.5rem;
   border-radius: 16px;
-  background-color: #eef8fc;
   animation: fadeIn 0.3s ease;
+}
+
+.callout-card {
+  background-color: #fff8e1;
+  margin: 1.5rem 0 -0.5rem;
+}
+
+.updates-card {
+  background-color: #eef8fc;
+  margin: -0.5rem 0 calc(1.5rem - var(--expand-extra, 0px));
 }
 
 /* Small grey heading at the top of a card */
@@ -532,10 +549,9 @@ body.wand-cursor * {
 
 @media only screen and (max-width: 900px) {
   /* The stacked page scrolls as a whole and already grows downward, so the
-     updates card can just follow the about card. */
+     expanded updates card just takes its full height. */
   .updates-card {
-    position: static;
-    margin: -0.5rem 0 1.5rem;
+    margin-bottom: 1.5rem;
   }
 }
 
