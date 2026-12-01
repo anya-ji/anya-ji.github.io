@@ -27,7 +27,7 @@ const Others = () => {
         and have been learning Japanese.
       </p>
       <p className="mb-0">
-        Some random projects from college:{" "}
+        I enjoy software engineering. Some random projects from college:{" "}
         {PROJECTS.map(({ id, label }, i) => (
           <React.Fragment key={id}>
             {i > 0 && ", "}
@@ -43,7 +43,9 @@ const Others = () => {
             </button>
           </React.Fragment>
         ))}
-        .
+        . Before grad school, I worked for a year at{" "}
+        <Link url="https://www.amazon.co.jp/manga" text="Amazon Manga" /> (a
+        lucky random team assignment for someone who grew up loving anime).
       </p>
 
       {PROJECTS.filter(({ id }) => id === openId).map(({ id, Body }) => (

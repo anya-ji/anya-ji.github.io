@@ -6,6 +6,7 @@ import github from "./assets/github.png";
 import head from "./assets/head.jpg";
 import linkedin from "./assets/linkedin.png";
 import scholar from "./assets/scholar.png";
+import x from "./assets/x.png";
 
 import Content from "./components/Content.js";
 import Link from "./components/Link.js";
@@ -21,6 +22,7 @@ const SOCIALS = [
   { url: "https://www.linkedin.com/in/anya-ji/", icon: linkedin },
   { url: "https://scholar.google.com/citations?user=UppptTkAAAAJ", icon: scholar },
   { url: "https://github.com/anya-ji", icon: github },
+  { url: "https://x.com/__anyaj", icon: x },
 ];
 
 const TABS = [
