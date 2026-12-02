@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.fdc3e8bc.css",
-    "main.js": "/static/js/main.8fb5c7b0.js",
+    "main.js": "/static/js/main.ea3941ac.js",
     "static/media/pancake_printer.jpg": "/static/media/pancake_printer.38de9457084013bb5337.jpg",
     "static/media/coach.png": "/static/media/coach.ba8e1c4a0627a2d0cd7b.png",
     "static/media/women.png": "/static/media/women.4416687c1d8bdf1094e4.png",
@@ -15,10 +15,10 @@
     "static/media/scholar.png": "/static/media/scholar.fc4ff3c849799122f43e.png",
     "index.html": "/index.html",
     "main.fdc3e8bc.css.map": "/static/css/main.fdc3e8bc.css.map",
-    "main.8fb5c7b0.js.map": "/static/js/main.8fb5c7b0.js.map"
+    "main.ea3941ac.js.map": "/static/js/main.ea3941ac.js.map"
   },
   "entrypoints": [
     "static/css/main.fdc3e8bc.css",
-    "static/js/main.8fb5c7b0.js"
+    "static/js/main.ea3941ac.js"
   ]
 }
