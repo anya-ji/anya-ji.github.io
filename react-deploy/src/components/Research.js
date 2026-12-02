@@ -81,7 +81,11 @@ const PAPERS = [
         <Me />, Claire Augusta Bergey, Ron Eliav, Yoav Artzi, Robert D. Hawkins
       </>
     ),
-    tags: [{ text: "Science Advances" }],
+    tags: [{ text: "Science Advances 2026" }],
+    links: [
+      { url: "https://www.science.org/doi/10.1126/sciadv.aen5949", text: "Press" },
+      { url: "https://github.com/lil-lab/tangrams-ref", text: "Data" },
+    ],
   },
   {
     image: refgame,
