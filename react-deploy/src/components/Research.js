@@ -74,14 +74,14 @@ const PAPERS = [
   {
     selected: true,
     image: adhoc,
-    url: "https://arxiv.org/abs/2509.05566",
+    url: "https://www.science.org/doi/10.1126/sciadv.aed4949",
     title: "Ad hoc conventions generalize to new referents",
     authors: (
       <>
         <Me />, Claire Augusta Bergey, Ron Eliav, Yoav Artzi, Robert D. Hawkins
       </>
     ),
-    tags: [{ text: "Science Advances (to appear)" }],
+    tags: [{ text: "Science Advances" }],
   },
   {
     image: refgame,

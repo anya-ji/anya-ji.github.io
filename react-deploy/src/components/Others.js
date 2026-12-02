@@ -44,8 +44,7 @@ const Others = () => {
           </React.Fragment>
         ))}
         . Before grad school, I worked for a year at{" "}
-        <Link url="https://www.amazon.co.jp/manga" text="Amazon Manga" /> (a
-        lucky random team assignment for someone who grew up loving anime).
+        <Link url="https://www.amazon.co.jp/manga" text="Amazon Manga" />.
       </p>
 
       {PROJECTS.filter(({ id }) => id === openId).map(({ id, Body }) => (
